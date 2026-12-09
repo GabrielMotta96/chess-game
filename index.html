@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess — You vs Computer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1><span class="logo">♞</span> Chess</h1>
+      <span class="subtitle">You against the computer</span>
+    </header>
+
+    <main class="layout">
+      <!-- Board -->
+      <section class="board-area">
+        <div class="player-bar" id="topBar">
+          <span class="player-name"><span class="player-dot" id="topDot"></span><span id="topName">Computer</span></span>
+          <div class="captured" id="topCaptured"></div>
+        </div>
+
+        <div id="board" class="board" aria-label="Chessboard"></div>
+
+        <div class="player-bar" id="bottomBar">
+          <span class="player-name"><span class="player-dot" id="bottomDot"></span><span id="bottomName">You</span></span>
+          <div class="captured" id="bottomCaptured"></div>
+        </div>
+      </section>
+
+      <!-- Side panel -->
+      <aside class="panel">
+        <div class="status" id="status">Loading…</div>
+
+        <div class="controls">
+          <label class="field">
+            Difficulty level
+            <select id="levelSelect">
+              <option value="1">1 — Beginner</option>
+              <option value="2">2 — Easy</option>
+              <option value="3" selected>3 — Medium</option>
+              <option value="4">4 — Hard</option>
+              <option value="5">5 — Master</option>
+            </select>
+          </label>
+
+          <label class="field">
+            Play as
+            <select id="colorSelect">
+              <option value="w">White (moves first)</option>
+              <option value="b">Black</option>
+            </select>
+          </label>
+
+          <div class="buttons">
+            <button id="restartBtn" class="btn primary">↻ Restart game</button>
+            <button id="undoBtn" class="btn">↶ Undo</button>
+            <button id="flipBtn" class="btn">⇅ Flip board</button>
+          </div>
+        </div>
+
+        <div class="history">
+          <h2>Move history</h2>
+          <div class="history-list" id="historyList">
+            <table>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Promotion modal -->
+  <div class="modal hidden" id="promoModal">
+    <div class="modal-card">
+      <h3>Promote pawn</h3>
+      <p class="muted">Choose the new piece</p>
+      <div class="promo-choices" id="promoChoices"></div>
+    </div>
+  </div>
+
+  <!-- Game over modal -->
+  <div class="modal hidden" id="overModal">
+    <div class="modal-card">
+      <h3 id="overTitle">Game over</h3>
+      <p id="overMessage" class="muted"></p>
+      <div class="modal-actions">
+        <button id="overNewGame" class="btn primary">New game</button>
+        <button id="overClose" class="btn">View board</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

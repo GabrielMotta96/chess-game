@@ -1,0 +1,31 @@
+# Operating system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local Claude Code settings (may contain personal permissions/paths)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Secrets and environment files (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials*.json
+secrets*.json
+
+# Logs, temporary files and dependencies (if tooling is added later)
+*.log
+*.tmp
+node_modules/
+dist/
